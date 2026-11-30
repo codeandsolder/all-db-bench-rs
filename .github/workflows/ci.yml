@@ -16,13 +16,13 @@ jobs:
     name: Rust validation (shared sccache)
     permissions:
       contents: read
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@97a50dd3304be8cf19738aa1c027ac4ecd1f3d2b # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@e729629bbe50587a859aecc7da8d606878490e88 # main
     with:
       rust-components: "rustfmt clippy"
       rustflags: "-C target-cpu=x86-64-v2 -C target-feature=+aes,+sse2"
       timeout-minutes: 90
       sccache-cache-size-mib: 8192
-      dependency-directories: '["engines/surrealdb-rocksdb"]'
+      dependency-directories: '[".","engines/surrealdb-rocksdb"]'
       command: |
         cargo fmt --all -- --check
         cargo fmt --manifest-path engines/surrealdb-rocksdb/Cargo.toml -- --check
