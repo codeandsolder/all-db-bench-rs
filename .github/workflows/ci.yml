@@ -16,7 +16,7 @@ jobs:
     name: Rust validation (shared sccache)
     permissions:
       contents: read
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@d168449633a47de6c0166f0c0cff903e96983820 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@a168497a19c0ea02ea9da119da9af8afdfc53271 # main
     with:
       rust-toolchain: "1.99.1"
       rust-components: "rustfmt clippy"
@@ -46,7 +46,7 @@ jobs:
     name: Database benchmark Rust merge gate
     needs: [rust]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@e729629bbe50587a859aecc7da8d606878490e88 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@a168497a19c0ea02ea9da119da9af8afdfc53271 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
