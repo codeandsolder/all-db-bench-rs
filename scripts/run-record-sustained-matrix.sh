@@ -42,20 +42,20 @@ if [[ -n "${BENCH_BIN:-}" ]]; then
   [[ -x "$BIN" ]] || { echo "BENCH_BIN is not executable: $BIN" >&2; exit 2; }
 elif [[ "$PROFILE" == smoke ]]; then
   BIN="$TARGET_DIR/debug/recordsustained"; BUILD_PROFILE=debug
-  CARGO_TARGET_DIR="$TARGET_DIR" "$ROOT/scripts/cargo-local-1.99.sh" build --locked --features record --bin recordsustained || exit $?
+  CARGO_TARGET_DIR="$TARGET_DIR" "$ROOT/scripts/cargo-local.sh" build --locked --features record --bin recordsustained || exit $?
 else
   BIN="$TARGET_DIR/release/recordsustained"; BUILD_PROFILE=release
-  CARGO_TARGET_DIR="$TARGET_DIR" "$ROOT/scripts/cargo-local-1.99.sh" build --release --locked --features record --bin recordsustained || exit $?
+  CARGO_TARGET_DIR="$TARGET_DIR" "$ROOT/scripts/cargo-local.sh" build --release --locked --features record --bin recordsustained || exit $?
 fi
 if [[ -n "${BENCH_ROCKS_BIN:-}" ]]; then
   ROCKS_BIN="$BENCH_ROCKS_BIN"; ROCKS_BUILD_PROFILE=external
   [[ -x "$ROCKS_BIN" ]] || { echo "BENCH_ROCKS_BIN is not executable: $ROCKS_BIN" >&2; exit 2; }
 elif [[ "$PROFILE" == smoke ]]; then
   ROCKS_BIN="$ROCKS_TARGET_DIR/debug/surrealdb-rocksdb-recordsustained"; ROCKS_BUILD_PROFILE=debug
-  CARGO_TARGET_DIR="$ROCKS_TARGET_DIR" "$ROOT/scripts/cargo-local-1.99.sh" build --locked --manifest-path "$ROCKS_MANIFEST" --bin surrealdb-rocksdb-recordsustained || exit $?
+  CARGO_TARGET_DIR="$ROCKS_TARGET_DIR" "$ROOT/scripts/cargo-local.sh" build --locked --manifest-path "$ROCKS_MANIFEST" --bin surrealdb-rocksdb-recordsustained || exit $?
 else
   ROCKS_BIN="$ROCKS_TARGET_DIR/release/surrealdb-rocksdb-recordsustained"; ROCKS_BUILD_PROFILE=release
-  CARGO_TARGET_DIR="$ROCKS_TARGET_DIR" "$ROOT/scripts/cargo-local-1.99.sh" build --release --locked --manifest-path "$ROCKS_MANIFEST" --bin surrealdb-rocksdb-recordsustained || exit $?
+  CARGO_TARGET_DIR="$ROCKS_TARGET_DIR" "$ROOT/scripts/cargo-local.sh" build --release --locked --manifest-path "$ROCKS_MANIFEST" --bin surrealdb-rocksdb-recordsustained || exit $?
 fi
 HARNESS_COMMIT=$(git -C "$ROOT" rev-parse HEAD) || exit 2
 read -r BIN_SHA BENCH_SOURCE_COMMIT < <(performance_binary_identity "$ROOT" "$BIN" "$BUILD_PROFILE" "${BENCH_BIN_SHA256:-}" "${BENCH_SOURCE_COMMIT:-}") || exit 2

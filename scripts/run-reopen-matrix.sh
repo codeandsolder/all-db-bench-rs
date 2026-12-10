@@ -42,7 +42,7 @@ if [[ -n "${BENCH_BIN:-}" ]]; then
   [[ -x "$BIN" ]] || { echo "BENCH_BIN is not executable: $BIN" >&2; exit 2; }
 else
   BIN="$TARGET_DIR/release/kvbench"; BUILD_PROFILE=release
-  CARGO_TARGET_DIR="$TARGET_DIR" "$ROOT/scripts/cargo-local-1.99.sh" build --release --locked --features kv-all --bin kvbench || exit $?
+  CARGO_TARGET_DIR="$TARGET_DIR" "$ROOT/scripts/cargo-local.sh" build --release --locked --features kv-all --bin kvbench || exit $?
 fi
 HARNESS_COMMIT=$(git -C "$ROOT" rev-parse HEAD) || exit 2
 read -r BIN_SHA BENCH_SOURCE_COMMIT < <(performance_binary_identity "$ROOT" "$BIN" "$BUILD_PROFILE" "${BENCH_BIN_SHA256:-}" "${BENCH_SOURCE_COMMIT:-}") || exit 2

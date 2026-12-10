@@ -2,24 +2,8 @@
 set -euo pipefail
 SCRIPT_DIR=$(cd -- "$(dirname -- "$0")" && pwd)
 ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
-if [[ -z "${CARGO_REAL:-}" ]]; then
-  if [[ -x /opt/cargo-ephemeral/current/cargo ]]; then
-    CARGO_REAL=/opt/cargo-ephemeral/current/cargo
-  else
-    CARGO_REAL=$(rustup which cargo --toolchain 1.99.1 2>/dev/null || command -v cargo || true)
-  fi
-fi
-if [[ -z "$CARGO_REAL" || ! -x "$CARGO_REAL" ]]; then
-  echo "Cargo binary not found (set CARGO_REAL explicitly)" >&2
-  exit 127
-fi
-RUSTC_REAL=${RUSTC_REAL:-$(rustup which rustc --toolchain 1.99.1)}
-if [[ ! -x "$RUSTC_REAL" ]]; then
-  echo "Rust 1.99.1 rustc not found: $RUSTC_REAL" >&2
-  exit 127
-fi
-export RUSTUP_TOOLCHAIN=1.99.1
-export RUSTC="$RUSTC_REAL"
+channel=$("$ROOT/scripts/toolchain-channel.sh")
+rustup which rustc --toolchain "$channel" >/dev/null
 # shellcheck source=sccache-native-common.sh
 source "$ROOT/scripts/sccache-native-common.sh"
 if [[ -n "${SCCACHE_SERVER_UDS:-}" ]]; then
@@ -51,4 +35,4 @@ if [[ -f "$SQLITE_PREFIX/lib/libsqlite3.a" && -f "$SQLITE_PREFIX/include/sqlite3
   export SQLITE3_INCLUDE_DIR="$SQLITE_PREFIX/include"
   export SQLITE3_STATIC=1
 fi
-exec "$CARGO_REAL" "$@"
+exec cargo "+$channel" "$@"
