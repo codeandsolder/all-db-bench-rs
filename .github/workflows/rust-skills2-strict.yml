@@ -17,6 +17,7 @@ jobs:
     uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@fbdeb18fb4e25056d0470b48966e40a15ade344e # main
     with:
       ban-python-outside-ci: true
+      rustflags: "-C target-cpu=x86-64-v2 -C target-feature=+aes,+sse2"
 
   merge-gate:
     name: Database benchmark strict merge gate
