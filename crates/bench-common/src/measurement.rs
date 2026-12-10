@@ -37,7 +37,7 @@ pub struct MeasuredInterval {
 }
 
 impl MeasurementInterval {
-    #[must_use]
+    #[must_use = "the interval retains the initial measurements needed to measure elapsed work"]
     pub fn start() -> Self {
         let system_before = SystemSnapshot::capture();
         let process_before = ProcSnapshot::capture();
@@ -49,7 +49,7 @@ impl MeasurementInterval {
         }
     }
 
-    #[must_use]
+    #[must_use = "the completed measurement contains elapsed time and resource deltas"]
     pub fn finish(self) -> MeasuredInterval {
         let elapsed = self.started.elapsed();
         let process_after = ProcSnapshot::capture();

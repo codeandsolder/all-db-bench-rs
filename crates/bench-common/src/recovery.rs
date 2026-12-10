@@ -41,7 +41,7 @@ pub struct RecoveryVerification {
 
 impl RecoveryVerification {
     /// Evaluate the acknowledged prefix and the possibly committed transaction tail.
-    #[must_use]
+    #[must_use = "the verification result records recovery consistency"]
     pub fn from_observations(
         expected_prefix_records: u64,
         tail_records: u64,
