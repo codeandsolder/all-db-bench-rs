@@ -22,20 +22,22 @@ jobs:
       rustflags: "-C target-cpu=x86-64-v2 -C target-feature=+aes,+sse2"
       timeout-minutes: 90
       sccache-cache-size-mib: 8192
+      dependency-directories: '[".","engines/surrealdb-rocksdb"]'
       command: |
         cargo fmt --all -- --check
         cargo fmt --manifest-path engines/surrealdb-rocksdb/Cargo.toml -- --check
-        bash -n scripts/*.sh deploy/rental/*.sh
+        for script in scripts/*.sh deploy/rental/*.sh; do bash -n "$script"; done
         ./scripts/test-rental-deployment.sh
         ./scripts/test-record-semantics.sh
         ./scripts/test-no-python-tooling.sh
         ./scripts/test-toolchain-pin.sh
+        ./scripts/test-diskann-patch.sh
 
         cargo test --locked --workspace --all-targets
         cargo clippy --locked --workspace --all-targets -- -D warnings
 
-        cargo test --locked -p rust-db-realistic-bench --all-targets --features record
-        cargo clippy --locked -p rust-db-realistic-bench --all-targets --features record -- -D warnings
+        cargo test --locked --jobs 1 --config profile.test.debug=0 -p rust-db-realistic-bench --all-targets --features record
+        cargo clippy --locked --jobs 1 -p rust-db-realistic-bench --all-targets --features record -- -D warnings
         cargo test --locked -p rust-db-realistic-bench --all-targets --features kv-all
         cargo clippy --locked -p rust-db-realistic-bench --all-targets --features kv-all -- -D warnings
 

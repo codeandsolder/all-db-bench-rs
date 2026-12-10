@@ -30,7 +30,7 @@ pub enum EngineKind {
 }
 
 impl EngineKind {
-    #[must_use]
+    #[must_use = "the returned capability determines whether range scan workloads are supported"]
     pub(crate) const fn supports_range_scan(self) -> bool {
         !matches!(self, Self::Lkv | Self::ParitydbHash)
     }
