@@ -15,7 +15,7 @@ OUT=$(realpath -m -- "$1")
   printf 'Output must be a new directory under an existing parent: %s\n' "$OUT" >&2
   exit 64
 }
-# Keep target trees private to this invocation, using Garage-backed sccache
+# Keep target trees private to this invocation, using the managed fleet cache
 # rather than sharing Cargo build artifacts across concurrent pinning runs.
 build_root="${RUNNER_TEMP:-$HOME/build}"
 mkdir -p "$build_root"
