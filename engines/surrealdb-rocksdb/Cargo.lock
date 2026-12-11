@@ -935,8 +935,7 @@ dependencies = [
 [[package]]
 name = "diskann"
 version = "0.56.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3ead115d8a4f3917c1ae9c3db0aa4dd56251841864ef8637329969f8e5145dd3"
+source = "git+https://github.com/codeandsolder/cargo-patches.git?tag=diskann-v0.0.1#43c22d0791ca63289345698cccdc4c36ee012f82"
 dependencies = [
  "anyhow",
  "bytemuck",

@@ -28,3 +28,7 @@ todo = "deny"
 unimplemented = "deny"
 
 [workspace]
+
+[patch.crates-io]
+# Shared upstream batch-borrow fix for the older registry DiskANN package.
+diskann = { git = "https://github.com/codeandsolder/cargo-patches.git", tag = "diskann-v0.0.1" }
