@@ -124,7 +124,7 @@ pub struct MutationStream {
 
 impl MutationStream {
     /// Construct a workload with the same initial RNG state used by both sustained lanes.
-    #[must_use]
+    #[must_use = "the stream produces the seeded workload"]
     pub fn new(pattern: SustainedPattern, plan: WorkPlan, seed: u64, trial: u32) -> Self {
         Self {
             pattern,
@@ -473,7 +473,7 @@ pub struct ForegroundMeasurement {
 
 impl FinishedForeground {
     /// Serialize later, after settling/closing, to keep report preparation out of those phases.
-    #[must_use]
+    #[must_use = "the returned measurement records foreground work and timing"]
     pub fn measurement(self) -> ForegroundMeasurement {
         let elapsed_s = self.elapsed.as_secs_f64();
         let active_elapsed_s = self.run.active_elapsed.as_secs_f64();

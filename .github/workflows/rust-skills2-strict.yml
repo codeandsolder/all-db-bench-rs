@@ -14,15 +14,16 @@ permissions:
 
 jobs:
   strict-rust:
-    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@3e700b97d5dc72ee78c43107b8098da3b4ad3e40 # main
+    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@fbdeb18fb4e25056d0470b48966e40a15ade344e # main
     with:
       ban-python-outside-ci: true
+      rustflags: "-C target-cpu=x86-64-v2 -C target-feature=+aes,+sse2"
 
   merge-gate:
     name: Database benchmark strict merge gate
     needs: [strict-rust]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@e729629bbe50587a859aecc7da8d606878490e88 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@27073f3ec1a8e1ab0181c9bd46dbc33e7a4154ca # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |

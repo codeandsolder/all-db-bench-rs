@@ -15,7 +15,7 @@ OUT=$(realpath -m -- "$1")
   printf 'Output must be a new directory under an existing parent: %s\n' "$OUT" >&2
   exit 64
 }
-# Keep target trees private to this invocation, using Garage-backed sccache
+# Keep target trees private to this invocation, using the managed fleet cache
 # rather than sharing Cargo build artifacts across concurrent pinning runs.
 build_root="${RUNNER_TEMP:-$HOME/build}"
 mkdir -p "$build_root"
@@ -35,7 +35,7 @@ OUT=$(mktemp -d "$(dirname "$PIN_OUTPUT")/.all-db-pin.XXXXXXXX")
 TARGET_DIR="$PIN_BUILD_ROOT/target"
 ROCKS_TARGET_DIR="$PIN_BUILD_ROOT/rocks-target"
 cd -- "$ROOT"
-# Native compiler/cache policy is maintained by cargo-local-1.99.sh.
+# Native compiler/cache policy is maintained by cargo-local.sh.
 # Manifest paths must refer to their final published location, not staging.
 publish_pin_build() {
   jq --arg stage "$OUT/" --arg final "$PIN_OUTPUT/" \

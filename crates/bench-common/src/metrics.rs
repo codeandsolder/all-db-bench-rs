@@ -211,7 +211,7 @@ where
 }
 
 impl ProcSnapshot {
-    #[must_use]
+    #[must_use = "the returned process snapshot is needed to calculate measurement deltas"]
     pub fn capture() -> Self {
         let status = parse_colon_numbers("/proc/self/status");
         let io = parse_colon_numbers("/proc/self/io");
@@ -312,7 +312,7 @@ impl ProcSnapshot {
         }
     }
 
-    #[must_use]
+    #[must_use = "the returned process delta contains measured resource usage"]
     pub fn delta(&self, after: &Self, elapsed: Duration) -> ProcDelta {
         let accounting_elapsed = self
             .captured_at
@@ -387,7 +387,7 @@ impl ProcSnapshot {
 }
 
 impl SystemSnapshot {
-    #[must_use]
+    #[must_use = "the returned system snapshot is needed to calculate measurement deltas"]
     pub fn capture() -> Self {
         let mem = parse_colon_numbers("/proc/meminfo");
         let vm = parse_space_numbers("/proc/vmstat");
@@ -416,7 +416,7 @@ impl SystemSnapshot {
         }
     }
 
-    #[must_use]
+    #[must_use = "the returned system delta contains measured resource usage"]
     pub fn delta(&self, after: &Self) -> SystemDelta {
         let accounting_wall_ns = self
             .captured_at

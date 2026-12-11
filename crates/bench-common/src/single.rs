@@ -76,7 +76,7 @@ impl SingleOptions {
     }
 
     /// Capture final database size after engine close, retaining verification evidence.
-    #[must_use]
+    #[must_use = "the returned evidence records final size and verification results"]
     pub fn evidence(
         &self,
         path: &Path,

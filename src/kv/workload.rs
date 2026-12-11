@@ -9,13 +9,13 @@ pub struct MixedEpochTargets {
 }
 
 impl MixedEpochTargets {
-    #[must_use]
+    #[must_use = "the total determines the number of operations in the epoch"]
     pub const fn total(self) -> u64 {
         self.reads + self.updates + self.inserts + self.deletes
     }
 }
 
-#[must_use]
+#[must_use = "the returned targets specify the operation mix for the epoch"]
 pub fn mixed_epoch_targets(
     workload: Workload,
     epoch: u64,
@@ -72,7 +72,7 @@ pub struct BoundedChurnSwap {
     pub put_id: u64,
 }
 
-#[must_use]
+#[must_use = "the returned swap specifies the bounded-state churn transition"]
 pub const fn bounded_churn_swap(
     records: u64,
     total_slots: u64,
